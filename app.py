@@ -3,18 +3,18 @@ from flask import Flask, request, jsonify
 import psycopg2
 from psycopg2.extras import RealDictCursor
 
-from src.utils import config
+from src.utils import db_config
 
 app = Flask(__name__)
 
 def get_db_connection():
-    credentials= config.get_db_credentials()
+    credentials= db_config.get_db_credentials()
 
     conn = psycopg2.connect(
-        host=credentials['host'],
-        database=os.environ['DB_NAME'],
-        user=credentials['username'],
-        password=credentials['password']
+        host=credentials["host"],
+        database=credentials["dbname"],
+        user=credentials["user"],
+        password=credentials["password"]
     )
     return conn
 
