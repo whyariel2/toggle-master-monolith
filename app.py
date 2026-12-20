@@ -1,22 +1,20 @@
 import os
-import click
 from flask import Flask, request, jsonify
 import psycopg2
 from psycopg2.extras import RealDictCursor
 
+from src.utils import config
+
 app = Flask(__name__)
 
-DB_HOST = os.getenv("DB_HOST")
-DB_NAME = os.getenv("DB_NAME")
-DB_USER = os.getenv("DB_USER")
-DB_PASSWORD = os.getenv("DB_PASSWORD")
-
 def get_db_connection():
+    credentials= config.get_db_credentials()
+
     conn = psycopg2.connect(
-        host=DB_HOST,
-        database=DB_NAME,
-        user=DB_USER,
-        password=DB_PASSWORD
+        host=credentials['host'],
+        database=os.environ['DB_NAME'],
+        user=credentials['username'],
+        password=credentials['password']
     )
     return conn
 
