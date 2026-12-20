@@ -1,6 +1,6 @@
 import os
 import json
-import boto3
+import botocore
 from botocore.exceptions import ClientError
 
 AWS_ENVS = {"dev", "qas", "prd"}
@@ -17,7 +17,7 @@ def _from_aws():
   region=os.environ["AWS_REGION"]
   name=os.environ["DB_SECRET_NAME"]
 
-  client = boto3.client(
+  client = botocore.client(
     service_name='secretsmanager',
     region_name=region
   )
