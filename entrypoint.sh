@@ -33,7 +33,7 @@ if [[ "$APP_ENV" == "local" ]]; then
 fi
 
 # Valida variáveis de ambiente aws
-if [[ "$APP_ENV" != "local" && ( -z "$DB_SECRET_NAME:-" || -z "$AWS_REGION:-" || -z "$DB_NAME:-" ) ]]; then
+if [[ "$APP_ENV" != "local" && ( -z "$DB_SECRET_NAME" || -z "$AWS_REGION" || -z "$DB_NAME" ) ]]; then
   printf "[ERROR] As variáveis de ambiente (DB_SECRET_NAME, AWS_REGION, DB_NAME) para configuração do banco de dados deve ser definida." >&2
   exit 1
 fi
